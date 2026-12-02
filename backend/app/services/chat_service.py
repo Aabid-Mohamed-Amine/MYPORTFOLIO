@@ -1,7 +1,8 @@
 import json
 from collections.abc import AsyncGenerator
 
-import google.generativeai as genai
+from google import genai
+from google.genai import types
 
 from app.core.config import get_settings
 from app.models.contact import ChatRequest
@@ -24,8 +25,7 @@ Données du portfolio :
 
 def _build_system_prompt() -> str:
     portfolio = get_portfolio()
-    portfolio_dict = portfolio.model_dump()
-    portfolio_json = json.dumps(portfolio_dict, ensure_ascii=False, indent=2)
+    portfolio_json = json.dumps(portfolio.model_dump(), ensure_ascii=False, indent=2)
     return SYSTEM_PROMPT.format(portfolio_json=portfolio_json)
 
 
@@ -38,35 +38,34 @@ async def stream_chat(request: ChatRequest) -> AsyncGenerator[str, None]:
         return
 
     try:
-        genai.configure(api_key=settings.gemini_api_key)
-        model = genai.GenerativeModel(
-            model_name="gemini-2.5-flash",
-            system_instruction=_build_system_prompt(),
-        )
+        client = genai.Client(api_key=settings.gemini_api_key)
 
-        # Build conversation history (convert "assistant" → "model" for Gemini)
-        history = [
-            {
-                "role": "model" if msg.get("role") == "assistant" else msg.get("role", "user"),
-                "parts": [msg.get("content", "")],
-            }
+        # Build conversation history for multi-turn
+        history: list[types.Content] = [
+            types.Content(
+                role="model" if msg.get("role") == "assistant" else "user",
+                parts=[types.Part(text=msg.get("content", ""))],
+            )
             for msg in request.history
         ]
 
-        chat = model.start_chat(history=history)
-        response = await chat.send_message_async(
-            request.message,
-            stream=True,
+        config = types.GenerateContentConfig(
+            system_instruction=_build_system_prompt(),
+            max_output_tokens=512,
+            temperature=0.7,
         )
 
-        async for chunk in response:
+        async for chunk in await client.aio.models.generate_content_stream(
+            model="gemini-2.5-flash",
+            contents=history + [types.Content(role="user", parts=[types.Part(text=request.message)])],
+            config=config,
+        ):
             if chunk.text:
-                # Escape newlines for SSE format
                 text = chunk.text.replace("\n", "\\n")
                 yield f"data: {text}\n\n"
 
     except Exception as e:
-        error_msg = str(e)[:120]
+        error_msg = str(e)[:150]
         yield f"data: ❌ Erreur: {error_msg}\n\n"
 
     yield "data: [DONE]\n\n"
