@@ -221,7 +221,7 @@ function EducationTab({ portfolio, onChange }: { portfolio: Portfolio; onChange:
               <Field label="Diplôme" value={edu.degree} onChange={v => save({ ...edu, degree: v })} />
               <Field label="Établissement" value={edu.institution} onChange={v => save({ ...edu, institution: v })} />
               <div className="grid grid-cols-2 gap-4">
-                <Field label="Années" value={edu.year} onChange={v => setEditing(null) || onChange({ ...portfolio, education: portfolio.education.map(e => e.id === edu.id ? { ...edu, year: v } : e) })} />
+                <Field label="Années" value={edu.year} onChange={v => { setEditing(null); onChange({ ...portfolio, education: portfolio.education.map(e => e.id === edu.id ? { ...edu, year: v } : e) }) }} />
                 <Field label="Ville" value={edu.location} onChange={v => onChange({ ...portfolio, education: portfolio.education.map(e => e.id === edu.id ? { ...edu, location: v } : e) })} />
               </div>
               <div className="flex gap-3 pt-2">

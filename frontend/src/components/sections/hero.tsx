@@ -1,7 +1,6 @@
 import { motion } from 'motion/react'
 import { Download, ArrowRight } from 'lucide-react'
 import { Button } from '../ui/button'
-import { Badge } from '../ui/badge'
 import { useLang } from '../../i18n/language-context'
 import type { Portfolio } from '../../lib/schemas'
 
