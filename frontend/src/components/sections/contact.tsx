@@ -59,7 +59,7 @@ export function Contact() {
           if (line.startsWith('data: ')) {
             const data = line.slice(6)
             if (data === '[DONE]') break
-            assistantContent += data
+            assistantContent += data.replace(/\\n/g, '\n')
             setMessages([...newMessages, { role: 'assistant', content: assistantContent }])
           }
         }
@@ -159,7 +159,7 @@ export function Contact() {
                     className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
                   >
                     <div
-                      className={`font-sans text-sm rounded-xl px-4 py-2.5 max-w-[80%] ${
+                      className={`font-sans text-sm rounded-xl px-4 py-2.5 max-w-[80%] whitespace-pre-wrap ${
                         msg.role === 'user'
                           ? 'bg-primary/15 border border-primary/30 text-foreground'
                           : 'bg-surface-raised border border-custom text-muted'
