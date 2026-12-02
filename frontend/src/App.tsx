@@ -9,6 +9,7 @@ import { About } from './components/sections/about'
 import { Contact } from './components/sections/contact'
 import { usePortfolioData } from './hooks/use-portfolio-data'
 import { LanguageProvider, useLang } from './i18n/language-context'
+import { ThemeProvider } from './i18n/theme-context'
 import AdminPage from './pages/AdminPage'
 
 function PortfolioApp() {
@@ -55,8 +56,10 @@ export default function App() {
     return <AdminPage />
   }
   return (
-    <LanguageProvider>
-      <PortfolioApp />
-    </LanguageProvider>
+    <ThemeProvider>
+      <LanguageProvider>
+        <PortfolioApp />
+      </LanguageProvider>
+    </ThemeProvider>
   )
 }

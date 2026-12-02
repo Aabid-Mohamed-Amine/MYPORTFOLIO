@@ -1,13 +1,15 @@
 import { useState } from 'react'
-import { Menu, X } from 'lucide-react'
+import { Menu, Moon, Sun, X } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Button } from '../ui/button'
 import { Badge } from '../ui/badge'
 import { useLang } from '../../i18n/language-context'
+import { useTheme } from '../../i18n/theme-context'
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
   const { t, lang, toggle } = useLang()
+  const { theme, toggleTheme } = useTheme()
 
   const NAV_LINKS = [
     { label: t.nav.experiences, href: '#experiences' },
@@ -46,6 +48,14 @@ export function Navbar() {
 
           {/* Right controls */}
           <div className="hidden md:flex items-center gap-3">
+            {/* Theme toggle */}
+            <button
+              onClick={toggleTheme}
+              className="border border-custom rounded-md p-1.5 hover:border-primary transition-colors text-muted hover:text-primary"
+              aria-label="Toggle theme"
+            >
+              {theme === 'dark' ? <Sun size={14} /> : <Moon size={14} />}
+            </button>
             {/* Language toggle */}
             <button
               onClick={toggle}
@@ -69,6 +79,13 @@ export function Navbar() {
 
           {/* Mobile controls */}
           <div className="md:hidden flex items-center gap-2">
+            <button
+              onClick={toggleTheme}
+              className="border border-custom rounded-md p-1.5 hover:border-primary transition-colors text-muted hover:text-primary"
+              aria-label="Toggle theme"
+            >
+              {theme === 'dark' ? <Sun size={13} /> : <Moon size={13} />}
+            </button>
             <button
               onClick={toggle}
               className="font-mono text-xs font-medium border border-custom rounded-md px-2 py-1 hover:border-primary transition-colors flex items-center gap-1"

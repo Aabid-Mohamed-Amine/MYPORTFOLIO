@@ -13,6 +13,20 @@
   --primary-dark: 142 76% 38%;
   --primary-glow: 142 72% 50% / 0.12;
   --mono: 'JetBrains Mono', monospace;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --background: 0 0% 98%;
+  --surface: 0 0% 94%;
+  --surface-raised: 0 0% 90%;
+  --border: 0 0% 82%;
+  --foreground: 0 0% 8%;
+  --muted: 0 0% 44%;
+  --primary: 142 60% 36%;
+  --primary-dark: 142 65% 28%;
+  --primary-glow: 142 60% 36% / 0.10;
+  color-scheme: light;
 }
 
 @layer base {
