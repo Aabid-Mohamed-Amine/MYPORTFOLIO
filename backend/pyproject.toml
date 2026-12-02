@@ -17,6 +17,7 @@ dependencies = [
     "python-jose[cryptography]>=3.3",
     "python-multipart>=0.0.9",
     "deep-translator>=1.11",
+    "google-generativeai>=0.8",
 ]
 
 [project.optional-dependencies]

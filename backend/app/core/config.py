@@ -10,6 +10,7 @@ class Settings(BaseSettings):
     contact_email: str = ""
     admin_password: str = "admin123"
     secret_key: str = "change-me-in-production-use-a-long-random-string"
+    gemini_api_key: str = ""
     jwt_algorithm: str = "HS256"
     jwt_expire_hours: int = 24
 
