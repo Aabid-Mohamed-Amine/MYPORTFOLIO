@@ -15,7 +15,7 @@ PORTFOLIO_DATA = PortfolioResponse(
             company="BDO Maroc",
             role="Data Scientist IA & Cybersécurité — PFE AuditScanIA",
             type="PFE",
-            period="Fév 2025 – Juil 2025",
+            period="Mai 2026 – Oct 2026",
             location="Casablanca, Maroc",
             description=(
                 "Conception et déploiement d'AuditScanIA, un système multi-agent IA "
@@ -31,7 +31,7 @@ PORTFOLIO_DATA = PortfolioResponse(
             company="SNRT",
             role="Ingénieur IA & NLP — Indexation Audiovisuelle Sémantique",
             type="Stage",
-            period="Juil 2024 – Sep 2024",
+            period="Mai 2026",
             location="Rabat, Maroc",
             description=(
                 "Fine-tuning de Whisper Medium avec LoRA pour la transcription automatique "
@@ -48,7 +48,7 @@ PORTFOLIO_DATA = PortfolioResponse(
             company="3D SMART FACTORY",
             role="Développeur Data Science & IA — Matching CV & Chatbot RH",
             type="Stage",
-            period="Avr 2024 – Juin 2024",
+            period="Juil 2025 – Sep 2025",
             location="Agadir, Maroc",
             description=(
                 "Développement d'un pipeline de matching CV/offres d'emploi par similarité sémantique "

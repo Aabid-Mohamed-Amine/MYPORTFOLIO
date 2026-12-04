@@ -9,7 +9,7 @@ export const FALLBACK_PORTFOLIO: Portfolio = {
       roleEn: 'AI & Cybersecurity Data Scientist — Final Year Project (AuditScanIA)',
       type: 'PFE',
       typeEn: 'Final Year Project',
-      period: 'Fév 2025 – Juil 2025',
+      period: 'Mai 2026 – Oct 2026',
       location: 'Casablanca, Maroc',
       description:
         "Conception et déploiement d'AuditScanIA, un système multi-agent IA pour l'automatisation de l'audit cybersécurité. Architecture microservices Docker, orchestration d'agents LLM avec LangChain et Gemini 2.5 Flash.",
@@ -26,7 +26,7 @@ export const FALLBACK_PORTFOLIO: Portfolio = {
       roleEn: 'AI & NLP Engineer — Semantic Audiovisual Indexing',
       type: 'Stage',
       typeEn: 'Internship',
-      period: 'Juil 2024 – Sep 2024',
+      period: 'Mai 2026',
       location: 'Rabat, Maroc',
       description:
         'Fine-tuning de Whisper Medium avec LoRA pour la transcription automatique. Indexation sémantique avec FAISS et MiniLM sur 2 500+ segments.',
@@ -43,7 +43,7 @@ export const FALLBACK_PORTFOLIO: Portfolio = {
       roleEn: 'Data Science & AI Developer — CV Matching & HR Chatbot',
       type: 'Stage',
       typeEn: 'Internship',
-      period: 'Avr 2024 – Juin 2024',
+      period: 'Juil 2025 – Sep 2025',
       location: 'Agadir, Maroc',
       description:
         "Développement d'un pipeline de matching CV/offres d'emploi par similarité sémantique et d'un chatbot RAG de support RH.",
