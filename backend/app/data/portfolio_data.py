@@ -49,7 +49,7 @@ PORTFOLIO_DATA = PortfolioResponse(
             role="Développeur Data Science & IA — Matching CV & Chatbot RH",
             type="Stage",
             period="Juil 2025 – Sep 2025",
-            location="Agadir, Maroc",
+            location="Mohammedia, Maroc",
             description=(
                 "Développement d'un pipeline de matching CV/offres d'emploi par similarité sémantique "
                 "et d'un chatbot RAG de support RH. Extraction d'entités NLP, vectorisation de documents "

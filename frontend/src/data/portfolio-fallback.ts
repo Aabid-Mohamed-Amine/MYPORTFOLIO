@@ -44,7 +44,7 @@ export const FALLBACK_PORTFOLIO: Portfolio = {
       type: 'Stage',
       typeEn: 'Internship',
       period: 'Juil 2025 – Sep 2025',
-      location: 'Agadir, Maroc',
+      location: 'Mohammedia, Maroc',
       description:
         "Développement d'un pipeline de matching CV/offres d'emploi par similarité sémantique et d'un chatbot RAG de support RH.",
       descriptionEn:
