@@ -191,14 +191,14 @@ PORTFOLIO_DATA = PortfolioResponse(
         Education(
             id="master",
             degree="Master Science et Ingénierie de Données",
-            institution="Université Mohammed V — ENSIAS",
+            institution="Université Mohammed V",
             year="2024–2026",
             location="Rabat, Maroc",
         ),
         Education(
             id="licence",
             degree="Licence d'Excellence Analyse de Données & IA",
-            institution="Université Ibn Zohr — FST",
+            institution="Université Ibn Zohr",
             year="2023–2024",
             location="Agadir, Maroc",
         ),
@@ -211,10 +211,10 @@ PORTFOLIO_DATA = PortfolioResponse(
         ),
     ],
     certifications=[
-        Certification(id="cert-ds", title="Data Science", issuer="365 Data Science", year="2023"),
-        Certification(id="cert-ml", title="Machine Learning", issuer="365 Data Science", year="2023"),
+        Certification(id="cert-ds", title="Data Science", issuer="365 Data Science", year="2024"),
+        Certification(id="cert-ml", title="Machine Learning", issuer="365 Data Science", year="2024"),
         Certification(id="cert-dl", title="Deep Learning", issuer="365 Data Science", year="2024"),
-        Certification(id="cert-sql", title="SQL", issuer="365 Data Science", year="2023"),
+        Certification(id="cert-sql", title="SQL", issuer="365 Data Science", year="2024"),
         Certification(
             id="cert-oracle",
             title="Oracle Cloud Infrastructure 2025 Certified Data Science Professional",
