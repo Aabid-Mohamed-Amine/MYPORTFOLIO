@@ -2,8 +2,6 @@ import { useState, useEffect, type FormEvent } from 'react'
 
 const API = '/api/v1/admin'
 
-// ── Types ────────────────────────────────────────────────────────────────────
-
 interface Experience {
   id: string; company: string; role: string; type: string
   period: string; location: string; description: string
@@ -27,8 +25,6 @@ interface Portfolio {
   certifications: Certification[]; skill_categories: SkillCategory[]; about_metrics: AboutMetric[]
 }
 
-// ── Helpers ──────────────────────────────────────────────────────────────────
-
 function authHeader(token: string) {
   return { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }
 }
@@ -40,8 +36,6 @@ function newId() {
 function tagsFromStr(s: string): string[] {
   return s.split(',').map(t => t.trim()).filter(Boolean)
 }
-
-// ── Sub-components ───────────────────────────────────────────────────────────
 
 function Field({ label, value, onChange, multiline = false }: {
   label: string; value: string; onChange: (v: string) => void; multiline?: boolean
@@ -67,8 +61,6 @@ function TagsField({ label, value, onChange }: {
       onChange={s => onChange(tagsFromStr(s))} />
   )
 }
-
-// ── Experiences Tab ──────────────────────────────────────────────────────────
 
 function ExperienceForm({ exp, onSave, onCancel }: {
   exp: Experience; onSave: (e: Experience) => void; onCancel: () => void
@@ -133,8 +125,6 @@ function ExperiencesTab({ portfolio, onChange }: { portfolio: Portfolio; onChang
   )
 }
 
-// ── Projects Tab ─────────────────────────────────────────────────────────────
-
 function ProjectForm({ proj, onSave, onCancel }: {
   proj: Project; onSave: (p: Project) => void; onCancel: () => void
 }) {
@@ -198,8 +188,6 @@ function ProjectsTab({ portfolio, onChange }: { portfolio: Portfolio; onChange: 
   )
 }
 
-// ── Education Tab ─────────────────────────────────────────────────────────────
-
 function EducationTab({ portfolio, onChange }: { portfolio: Portfolio; onChange: (p: Portfolio) => void }) {
   const [editing, setEditing] = useState<string | null>(null)
   const save = (edu: Education) => {
@@ -242,8 +230,6 @@ function EducationTab({ portfolio, onChange }: { portfolio: Portfolio; onChange:
     </div>
   )
 }
-
-// ── Certifications Tab ────────────────────────────────────────────────────────
 
 function CertificationsTab({ portfolio, onChange }: { portfolio: Portfolio; onChange: (p: Portfolio) => void }) {
   const [editing, setEditing] = useState<string | null>(null)
@@ -289,8 +275,6 @@ function CertificationsTab({ portfolio, onChange }: { portfolio: Portfolio; onCh
   )
 }
 
-// ── CV Upload Tab ─────────────────────────────────────────────────────────────
-
 function CvTab({ token }: { token: string }) {
   const [statusFr, setStatusFr] = useState('')
   const [statusEn, setStatusEn] = useState('')
@@ -332,8 +316,6 @@ function CvTab({ token }: { token: string }) {
   )
 }
 
-// ── Main Admin Page ───────────────────────────────────────────────────────────
-
 type Tab = 'experiences' | 'projects' | 'education' | 'certifications' | 'cv'
 
 export default function AdminPage() {
@@ -345,7 +327,6 @@ export default function AdminPage() {
   const [saving, setSaving] = useState(false)
   const [saveMsg, setSaveMsg] = useState('')
 
-  // Load portfolio when logged in
   useEffect(() => {
     if (!token) return
     fetch(`${API}/portfolio`, { headers: authHeader(token) })

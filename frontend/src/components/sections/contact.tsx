@@ -76,7 +76,6 @@ export function Contact() {
 
   return (
     <section id="contact" className="section-padding relative overflow-hidden">
-      {/* Radial green glow */}
       <div
         className="pointer-events-none absolute inset-0"
         style={{
@@ -103,7 +102,6 @@ export function Contact() {
             {t.contact.subtitle}
           </p>
 
-          {/* Email copy */}
           <div className="flex flex-col sm:flex-row items-center gap-3">
             <button
               onClick={copyEmail}
@@ -129,7 +127,6 @@ export function Contact() {
             </Button>
           </div>
 
-          {/* AI Chat panel */}
           {chatOpen && (
             <motion.div
               initial={{ opacity: 0, height: 0 }}
@@ -138,7 +135,6 @@ export function Contact() {
               transition={{ duration: 0.25 }}
               className="w-full max-w-2xl text-left border border-custom rounded-2xl overflow-hidden bg-surface"
             >
-              {/* Chat header */}
               <div className="border-b border-custom px-5 py-3 flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-primary animate-blink" />
                 <span className="font-mono text-xs text-muted">
@@ -146,7 +142,6 @@ export function Contact() {
                 </span>
               </div>
 
-              {/* Messages */}
               <div className="flex flex-col gap-3 p-5 min-h-[160px] max-h-80 overflow-y-auto">
                 {messages.length === 0 && (
                   <p className="font-mono text-xs text-muted">
@@ -174,7 +169,6 @@ export function Contact() {
                 ))}
               </div>
 
-              {/* Input */}
               <div className="border-t border-custom px-4 py-3 flex gap-2">
                 <input
                   type="text"

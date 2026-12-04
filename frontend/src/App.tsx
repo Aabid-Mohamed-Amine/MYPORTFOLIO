@@ -37,7 +37,7 @@ function PortfolioApp() {
       )}
 
       <main>
-        <Hero data={data} />
+        <Hero />
         <Experience data={data} />
         <Projects data={data} />
         <Education data={data} />

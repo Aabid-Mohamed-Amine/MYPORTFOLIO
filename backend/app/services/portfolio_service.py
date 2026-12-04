@@ -5,15 +5,12 @@ from pathlib import Path
 from app.data.portfolio_data import PORTFOLIO_DATA
 from app.models.portfolio import PortfolioResponse
 
-# In production (Vercel serverless), the filesystem is read-only except /tmp.
-# We read the committed override file, but writes go to /tmp.
 _COMMITTED_OVERRIDE = Path(__file__).parent.parent / "data" / "portfolio_override.json"
 _TMP_OVERRIDE = Path("/tmp/portfolio_override.json")
 OVERRIDE_PATH = _TMP_OVERRIDE if os.getenv("APP_ENV") == "production" else _COMMITTED_OVERRIDE
 
 
 def _read_override() -> dict | None:
-    """Try /tmp first (admin saves), then committed file (translations)."""
     for path in (_TMP_OVERRIDE, _COMMITTED_OVERRIDE):
         if path.exists():
             try:
@@ -41,7 +38,6 @@ def _needs_translation(raw: dict) -> bool:
 
 
 def get_portfolio() -> PortfolioResponse:
-    """Return portfolio data, using the translated override cache when available."""
     raw = _read_override()
     if raw:
         try:

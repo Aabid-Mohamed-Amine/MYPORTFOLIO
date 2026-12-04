@@ -2,8 +2,6 @@ import { motion } from 'motion/react'
 import { Download, ArrowRight } from 'lucide-react'
 import { Button } from '../ui/button'
 import { useLang } from '../../i18n/language-context'
-import type { Portfolio } from '../../lib/schemas'
-
 const TECH_PILLS = ['Python', 'PyTorch', 'LangChain/RAG', 'SQL/Spark', 'Docker', 'Azure/AWS']
 
 const PYTHON_TERMINAL = `class AIEngineer:
@@ -19,18 +17,13 @@ const PYTHON_TERMINAL = `class AIEngineer:
     def deploy(self) -> str:
         return "Production-grade AI ✓"`
 
-interface HeroProps {
-  data: Portfolio
-}
-
-export function Hero({ data: _data }: HeroProps) {
+export function Hero() {
   const { t, lang } = useLang()
   return (
     <section
       id="hero"
       className="relative min-h-screen flex items-center pt-16 section-padding overflow-hidden"
     >
-      {/* Background radial glow */}
       <div
         className="pointer-events-none absolute inset-0"
         style={{
@@ -47,7 +40,6 @@ export function Hero({ data: _data }: HeroProps) {
           transition={{ duration: 0.5 }}
           className="flex flex-col gap-6"
         >
-          {/* Profile photo */}
           <div className="flex items-center gap-4">
             <div className="relative flex-shrink-0">
               <div className="h-16 w-16 rounded-full overflow-hidden border-2 border-primary/40 shadow-[0_0_20px_hsl(142_72%_50%/0.2)]">
@@ -65,7 +57,6 @@ export function Hero({ data: _data }: HeroProps) {
             </div>
           </div>
 
-          {/* Availability badge */}
           <div className="flex items-center gap-2">
             <span className="inline-block h-2 w-2 rounded-full bg-primary animate-blink" />
             <span className="font-mono text-xs text-primary tracking-widest uppercase">
@@ -73,7 +64,6 @@ export function Hero({ data: _data }: HeroProps) {
             </span>
           </div>
 
-          {/* H1 */}
           <h1 className="font-sans text-5xl font-extrabold leading-[1.08] tracking-tight text-foreground md:text-6xl xl:text-7xl">
             {t.hero.h1a}{' '}
             <span className="text-primary">{t.hero.h1b}</span>{' '}
@@ -81,12 +71,10 @@ export function Hero({ data: _data }: HeroProps) {
             <span className="cursor-blink text-primary ml-1">|</span>
           </h1>
 
-          {/* Subtitle */}
           <p className="font-sans text-base text-muted leading-relaxed max-w-lg">
             {t.hero.subtitle}
           </p>
 
-          {/* CTAs */}
           <div className="flex flex-wrap gap-3">
             <Button
               variant="primary"
@@ -97,7 +85,7 @@ export function Hero({ data: _data }: HeroProps) {
             >
               {t.hero.ctaProjects} <ArrowRight size={16} className="ml-2" />
             </Button>
-            <a href={`/api/v1/cv/${lang}`} download={`CV_Mohamed_Amine_AABID_${lang.toUpperCase()}.pdf`}>
+            <a href={`/cv_${lang}.pdf`} download={`CV_Mohamed_Amine_AABID_${lang.toUpperCase()}.pdf`}>
               <Button variant="ghost" size="lg">
                 <Download size={16} className="mr-2" />
                 {t.hero.ctaCv}
@@ -105,7 +93,6 @@ export function Hero({ data: _data }: HeroProps) {
             </a>
           </div>
 
-          {/* Tech pills */}
           <div className="flex flex-wrap gap-2 pt-2">
             {TECH_PILLS.map((pill) => (
               <span key={pill} className="tech-pill">
@@ -122,7 +109,6 @@ export function Hero({ data: _data }: HeroProps) {
           className="hidden lg:block"
         >
           <div className="terminal-block relative">
-            {/* Window chrome */}
             <div className="flex items-center gap-1.5 mb-4">
               <span className="h-3 w-3 rounded-full bg-red-500/70" />
               <span className="h-3 w-3 rounded-full bg-yellow-500/70" />
@@ -130,7 +116,6 @@ export function Hero({ data: _data }: HeroProps) {
               <span className="ml-3 font-mono text-xs text-muted">ai_engineer.py</span>
             </div>
 
-            {/* Code */}
             <pre className="font-mono text-sm leading-relaxed overflow-x-auto">
               {PYTHON_TERMINAL.split('\n').map((line, i) => {
                 const isKeyword =
