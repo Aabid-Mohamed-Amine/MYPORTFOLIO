@@ -1,6 +1,7 @@
 import { useState, useEffect, type FormEvent } from 'react'
+import { BASE_URL } from '../lib/api-client'
 
-const API = '/api/v1/admin'
+const API = `${BASE_URL}/api/v1/admin`
 
 interface Experience {
   id: string; company: string; role: string; type: string

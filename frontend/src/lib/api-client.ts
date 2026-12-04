@@ -1,6 +1,6 @@
 import { portfolioSchema, type Portfolio } from './schemas'
 
-const BASE_URL = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? ''
+export const BASE_URL = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? ''
 
 export async function fetchPortfolio(): Promise<Portfolio> {
   const response = await fetch(`${BASE_URL}/api/v1/portfolio`)

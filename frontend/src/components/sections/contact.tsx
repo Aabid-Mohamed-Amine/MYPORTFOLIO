@@ -3,6 +3,7 @@ import { motion } from 'motion/react'
 import { Copy, Check, Mail, MessageSquare, Send } from 'lucide-react'
 import { Button } from '../ui/button'
 import { useLang } from '../../i18n/language-context'
+import { BASE_URL } from '../../lib/api-client'
 
 const EMAIL = 'amine.aabid00@gmail.com'
 
@@ -34,7 +35,7 @@ export function Contact() {
     setStreaming(true)
 
     try {
-      const res = await fetch('/api/v1/chat', {
+      const res = await fetch(`${BASE_URL}/api/v1/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
