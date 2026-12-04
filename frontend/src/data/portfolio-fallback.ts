@@ -60,7 +60,7 @@ export const FALLBACK_PORTFOLIO: Portfolio = {
       roleEn: 'Full-Stack Developer — Bulk SMS Application',
       type: 'Stage PFE',
       typeEn: 'Final Year Internship',
-      period: 'Juil 2023 – Sep 2023',
+      period: 'Avr 2023 – Juin 2023',
       location: 'Meknès, Maroc',
       description:
         "Développement d'une application d'envoi de SMS en masse pour campagnes marketing et communications d'urgence. Gestion de contacts, création de groupes, envoi multi-destinataires. Backend PHP Laravel, frontend jQuery.",
@@ -77,7 +77,7 @@ export const FALLBACK_PORTFOLIO: Portfolio = {
       roleEn: 'Excel VBA Developer — Document Digitalisation',
       type: "Stage d'initiation",
       typeEn: 'Introductory Internship',
-      period: 'Fév 2023 – Avr 2023',
+      period: 'Juil 2022 – Aoû 2022',
       location: 'Meknès, Maroc',
       description:
         "Conception d'une application Excel VBA pour la dématérialisation des documents de gestion des contrats de sous-traitance ONEE. Saisie, validation et consultation électronique des documents.",

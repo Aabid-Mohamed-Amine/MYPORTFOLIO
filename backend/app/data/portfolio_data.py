@@ -64,7 +64,7 @@ PORTFOLIO_DATA = PortfolioResponse(
             company="WEHELP Group",
             role="Développeur Full-Stack — Application SMS en masse",
             type="Stage PFE",
-            period="Juil 2023 – Sep 2023",
+            period="Avr 2023 – Juin 2023",
             location="Meknès, Maroc",
             description=(
                 "Développement d'une application d'envoi de SMS en masse destinée aux campagnes "
@@ -80,7 +80,7 @@ PORTFOLIO_DATA = PortfolioResponse(
             company="ONEE",
             role="Développeur Excel VBA — Dématérialisation documentaire",
             type="Stage d'initiation",
-            period="Fév 2023 – Avr 2023",
+            period="Juil 2022 – Aoû 2022",
             location="Meknès, Maroc",
             description=(
                 "Conception d'une application Excel VBA intitulée « Dématérialisation des documents "
