@@ -5,7 +5,7 @@ import { Button } from '../ui/button'
 import { useLang } from '../../i18n/language-context'
 import { BASE_URL } from '../../lib/api-client'
 
-const EMAIL = 'amine.aabid00@gmail.com'
+const EMAIL = 'mohamedamineaabid4@gmail.com'
 
 interface ChatMessage {
   role: 'user' | 'assistant'

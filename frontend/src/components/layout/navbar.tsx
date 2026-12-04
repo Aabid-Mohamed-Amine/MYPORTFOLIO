@@ -26,7 +26,7 @@ export function Navbar() {
           {/* Identity */}
           <div className="flex items-center gap-3">
             <span className="font-sans text-base font-bold text-foreground tracking-tight">
-              Mohamed Amine Aabid
+              Mohamed Amine <span className="font-extrabold">AABID</span>
             </span>
             <Badge variant="green" className="hidden sm:inline-flex">
               AI & Data Engineer

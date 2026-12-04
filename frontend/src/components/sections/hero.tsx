@@ -52,7 +52,7 @@ export function Hero() {
               <span className="absolute bottom-0.5 right-0.5 h-3 w-3 rounded-full bg-primary border-2 border-background shadow-[0_0_6px_hsl(142_72%_50%/0.8)]" />
             </div>
             <div>
-              <p className="font-sans text-sm font-semibold text-foreground">Mohamed Amine Aabid</p>
+              <p className="font-sans text-sm font-semibold text-foreground">Mohamed Amine <span className="font-extrabold">AABID</span></p>
               <p className="font-mono text-xs text-muted">AI & Data Engineer</p>
             </div>
           </div>
